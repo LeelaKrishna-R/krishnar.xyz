@@ -72,7 +72,8 @@ export default function QuickJump({ items }) {
       const t = e.target;
       const tag = (t.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
-      if (document.documentElement.classList.contains("gpu-open")) return;
+      const rc = document.documentElement.classList;
+      if (rc.contains("gpu-open") || rc.contains("view-open")) return;
       e.preventDefault();
       show();
     };

@@ -4,7 +4,7 @@
 // native scrolling is already smooth) and for anyone who asked for reduced
 // motion. It drives the real scroll position, so every scroll observer and
 // scroll-linked animation keeps working; in-page links still land under the
-// nav. The full-screen GPU view and the quick-jump box pause it while open.
+// nav. The full-screen GPU view, the quick-jump box and the screenshot viewer pause it while open.
 import { useEffect } from "react";
 
 export default function SmoothScroll() {
@@ -20,7 +20,7 @@ export default function SmoothScroll() {
         lerp: 0.11,
         smoothWheel: true,
         anchors: true,
-        prevent: (node) => !!node.closest?.(".gpu-egg, .qj"),
+        prevent: (node) => !!node.closest?.(".gpu-egg, .qj, .gallery-view"),
       });
       const loop = (t) => {
         lenis.raf(t);
@@ -30,7 +30,7 @@ export default function SmoothScroll() {
       let locked = false;
       mo = new MutationObserver(() => {
         const c = document.documentElement.classList;
-        const now = c.contains("gpu-open") || c.contains("qj-open");
+        const now = c.contains("gpu-open") || c.contains("qj-open") || c.contains("view-open");
         if (now === locked) return;
         locked = now;
         if (now) lenis.stop();

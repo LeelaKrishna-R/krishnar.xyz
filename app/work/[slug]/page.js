@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Term from "../../../components/Term";
+import Gallery from "../../../components/Gallery";
 import HowItWorks from "../../../components/HowItWorks";
 import PageHead from "../../../components/PageHead";
 import CopyButton from "../../../components/CopyButton";
@@ -117,6 +118,8 @@ export default async function ProjectPage({ params }) {
       )}
 
       <HowItWorks slug={p.slug} />
+
+      {p.gallery ? <Gallery items={p.gallery.items} note={p.gallery.note} name={p.name} /> : null}
 
       {p.try ? (
         <section className="try">
