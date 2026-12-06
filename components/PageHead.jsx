@@ -10,7 +10,9 @@ import Chibi from "./Chibi";
 // highlighter on its last word, so it can still wrap on a phone.
 export default function PageHead({ title, lede, sfx, back, meta, me, children }) {
   const words = title.split(" ");
-  const short = title.length <= 18 || words.length === 1;
+  // 16 characters is what fits on one line at phone width ("Canopy by
+  // Omnifern", 18, ran off a 390 px screen as one highlighted run).
+  const short = title.length <= 16 || words.length === 1;
   return (
     <header className={`wrap narrow page-head cartoon-head${sfx ? " has-sfx" : ""}${me ? " has-me" : ""}`}>
       {me ? <Chibi className="ph-chibi" {...me} /> : null}

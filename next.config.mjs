@@ -65,6 +65,8 @@ const nextConfig = {
       { source: "/github", destination: "/about", permanent: true },
       { source: "/forbidden", destination: "/", permanent: true },
       { source: "/projects", destination: "/work", permanent: true },
+      // The launcher case study took the launcher's new name (Canopy by Omnifern, 2026-12-05).
+      { source: "/work/dexcraft", destination: "/work/canopy", permanent: true },
       // Old resume files (removed: they carried a phone number and were out of date).
       // The resume PDF is now Leelakrishna-Ravuri-Resume.pdf (printed by scripts/resume-pdf.mjs).
       { source: "/resume/Leelakrishna-Ravuri-ATS.pdf", destination: "/resume/Leelakrishna-Ravuri-Resume.pdf", permanent: true },

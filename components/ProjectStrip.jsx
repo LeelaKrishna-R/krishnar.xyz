@@ -8,8 +8,8 @@ import { projects } from "../lib/projects";
 // seamless, so it is hidden from screen readers and the tab order.
 const SHORT = {
   copilot: "AI cohost for streamers",
-  dexter: "seven Discord bots",
-  dexcraft: "a Minecraft launcher I lead",
+  dexter: "six Discord bots",
+  canopy: "a Minecraft launcher I lead",
   friday: "my personal AI",
   iris: "a face for AI agents",
   shero: "13,000+ servers",
